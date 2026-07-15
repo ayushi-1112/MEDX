@@ -1,0 +1,347 @@
+.admin-page {
+  min-height: 100vh;
+  background-color: var(--bg-app);
+}
+
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.admin-header h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.admin-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Success and Error Notice banners */
+.notice-success {
+  background-color: var(--success-light);
+  border-left: 4px solid var(--success);
+  color: hsl(142, 60%, 25%);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  animation: slideInDown 0.4s ease;
+}
+
+.notice-error {
+  background-color: var(--danger-light);
+  border-left: 4px solid var(--danger);
+  color: hsl(354, 76%, 35%);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  animation: slideInDown 0.4s ease;
+}
+
+/* Data Table Panel card */
+.table-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  background-color: var(--bg-app);
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+.admin-table tbody tr {
+  transition: var(--transition-fast);
+}
+
+.admin-table tbody tr:hover {
+  background-color: hsl(220, 20%, 98%);
+}
+
+.cell-id {
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cell-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.cell-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.cell-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-chip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.no-ing-badge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Action button configurations */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.btn-action.edit {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: hsla(var(--primary-hue), 72%, 40%, 0.1);
+}
+
+.btn-action.edit:hover {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.btn-action.delete {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  border-color: hsla(354, 76%, 55%, 0.1);
+}
+
+.btn-action.delete:hover {
+  background-color: var(--danger);
+  color: var(--text-on-primary);
+}
+
+/* Empty states */
+.table-empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-muted);
+}
+
+.table-empty span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.table-empty h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+/* Modal Form Styles */
+.admin-modal-content {
+  max-width: 680px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(90vh - 150px);
+}
+
+.admin-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 200px;
+}
+
+.ingredient-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-tag-btn {
+  padding: 0 16px;
+  height: 46px;
+}
+
+.ingredients-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--bg-app);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-color);
+  min-height: 48px;
+  align-items: center;
+}
+
+.chips-placeholder {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.ingredient-chip-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.ingredient-chip-edit:hover {
+  border-color: var(--primary);
+}
+
+.remove-chip-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 2px;
+  line-height: 1;
+  transition: var(--transition-fast);
+}
+
+.remove-chip-btn:hover {
+  color: var(--danger);
+}
+
+.textarea-control {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-error-alert {
+  background-color: var(--danger-light);
+  border-left: 4px solid var(--danger);
+  color: hsl(354, 76%, 35%);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Spinner */
+.admin-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+}
+
+.table-loading {
+  padding: 60px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes slideInDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

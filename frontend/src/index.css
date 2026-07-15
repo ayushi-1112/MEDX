@@ -1,0 +1,6 @@
+/* Cleared default styles to prevent conflicts with our custom global.css system. */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

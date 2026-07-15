@@ -1,0 +1,20 @@
+{
+  "name": "medx-medical-catalog",
+  "version": "1.0.0",
+  "description": "Production-ready Medical Catalog System with React frontend and Express backend",
+  "scripts": {
+    "install:all": "npm.cmd install --prefix backend && npm.cmd install --prefix frontend",
+    "dev:backend": "npm.cmd run dev --prefix backend",
+    "dev:frontend": "npm.cmd run dev --prefix frontend"
+  },
+  "keywords": [
+    "medical",
+    "catalog",
+    "react",
+    "express",
+    "prisma",
+    "mysql"
+  ],
+  "author": "Ayush",
+  "license": "ISC"
+}

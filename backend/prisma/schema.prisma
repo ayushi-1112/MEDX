@@ -1,0 +1,41 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  email    String @unique
+  password String
+  role     String @default("USER")
+}
+
+model Medicine {
+  id          String               @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  usage       String
+  dosage      String
+  sideEffects String
+  price       Float
+  ingredients MedicineIngredient[]
+}
+
+model Ingredient {
+  id        String               @id @default(auto()) @map("_id") @db.ObjectId
+  name      String               @unique
+  medicines MedicineIngredient[]
+}
+
+model MedicineIngredient {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  medicineId   String     @db.ObjectId
+  ingredientId String     @db.ObjectId
+  medicine     Medicine   @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@unique([medicineId, ingredientId])
+}
